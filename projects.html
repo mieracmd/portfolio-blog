@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Projects</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .section-title {
+            margin-top: 50px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        /* ================= FYP ================= */
+        .fyp {
+            display: flex;
+            gap: 20px;
+            background: var(--card);
+            padding: 20px;
+            border-radius: 18px;
+            margin: 20px 0;
+            box-shadow: 0 10px 25px var(--shadow);
+            transition: 0.3s;
+        }
+
+            .fyp:hover {
+                transform: translateY(-5px);
+            }
+
+            .fyp img {
+                width: 350px;
+                border-radius: 15px;
+                object-fit: cover;
+            }
+
+        .tag {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: var(--pink);
+            font-size: 12px;
+            margin: 5px 5px 0 0;
+        }
+
+        /* ================= DOMAIN ================= */
+        .domain {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            background: var(--card);
+            padding: 20px;
+            border-radius: 18px;
+            margin: 20px 0;
+            transition: 0.3s;
+        }
+
+            .domain:hover {
+                transform: scale(1.01);
+            }
+
+        .domain-text {
+            flex: 1;
+        }
+
+        .domain img {
+            width: 280px;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+
+        .domain.reverse {
+            flex-direction: row-reverse;
+        }
+
+        /* ================= SUMMARY ================= */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .summary-box {
+            background: linear-gradient(135deg, var(--pink), var(--cream));
+            padding: 20px;
+            border-radius: 18px;
+        }
+
+        .skill-bar {
+            height: 10px;
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: var(--primary);
+        }
+
+        /* ================= NAV ================= */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+            nav ul {
+                list-style: none;
+                display: flex;
+                gap: 15px;
+            }
+
+            nav a {
+                text-decoration: none;
+                color: var(--text);
+                padding: 6px 10px;
+                border-radius: 10px;
+            }
+
+                nav a:hover {
+                    background: var(--nav-hover);
+                }
+
+        /* ================= TOGGLE ================= */
+        .toggle-btn {
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 20px;
+            background: var(--cream);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- ================= NAV ================= -->
+        <nav>
+            <h2>Projects</h2>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="cocurricular.html">Co-curricular</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="toggle-btn" id="toggleBtn" onclick="toggleTheme()">🌙</div>
+        </nav>
+
+        <h1>💼 My Project Portfolio</h1>
+        <p>A structured journey of my growth in software, design, and creative media.</p>
+
+        <!-- ================= FYP ================= -->
+        <div class="section-title">🎓 Final Year Projects (FYP)</div>
+
+        <div class="fyp">
+            <img src="images/ledger.png">
+            <div>
+                <h2>Auto Account Ledger System</h2>
+                <p>
+                    A web-based accounting system developed during my diploma Final Year Project.
+                    It allows structured management of financial ledger entries with database integration.
+                </p>
+                <p><b>Tools:</b> PHP, MySQL, HTML, CSS</p>
+
+                <span class="tag">Web System</span>
+                <span class="tag">Database</span>
+            </div>
+        </div>
+
+        <div class="fyp">
+            <img src="images/badang.png">
+            <div>
+                <h2>LegendAR: Kisah Badang</h2>
+                <p>
+                    An augmented reality storytelling project that brings Malay folklore “Badang” into an interactive digital experience.
+                    Users explore immersive 3D environments and narrative-driven AR scenes.
+                </p>
+                <p><b>Tools:</b> Unity, AR SDK, 3D Assets</p>
+
+                <span class="tag">AR</span>
+                <span class="tag">Game Development</span>
+            </div>
+        </div>
+
+        <!-- ================= DOMAIN ================= -->
+        <div class="section-title">🧠 Technical & Creative Development Areas</div>
+
+        <div class="domain">
+            <div class="domain-text">
+                <h3>Web Development</h3>
+                <p>
+                    Designing and building responsive websites with structured UI, interactive features, and backend integration.
+                    Focused on creating user-friendly and functional web systems.
+                </p>
+                <p><b>Skills:</b> Frontend + Backend development</p>
+                <p><b>Tools:</b> HTML, CSS, JavaScript, PHP</p>
+            </div>
+            <div class="domain-icon">💻</div>
+        </div>
+
+        <div class="domain reverse">
+            <div class="domain-text">
+                <h3>Software Development</h3>
+                <p>
+                    Developing structured applications that focus on logic, data processing, and system architecture design.
+                    Strong focus on problem-solving and functional system flow.
+                </p>
+                <p><b>Skills:</b> System design, logic building</p>
+                <p><b>Tools:</b> Java, PHP, SQL</p>
+            </div>
+            <div class="domain-icon">⚙️</div>
+        </div>
+
+        <div class="domain">
+            <div class="domain-text">
+                <h3>UI/UX Design</h3>
+                <p>
+                    Designing user-centered digital interfaces with emphasis on usability, accessibility, and visual hierarchy.
+                    Ensuring smooth user experience and clean layout structure.
+                </p>
+                <p><b>Skills:</b> Wireframing, user flow, interface design</p>
+                <p><b>Tools:</b> Figma, Adobe XD</p>
+            </div>
+            <div class="domain-icon">🎨</div>
+        </div>
+
+        <div class="domain reverse">
+            <div class="domain-text">
+                <h3>3D Modelling</h3>
+                <p>
+                    Creating detailed 3D models for characters, environments, and assets used in digital media and AR projects.
+                    Focused on realism, structure, and creative design.
+                </p>
+                <p><b>Skills:</b> Modelling, texturing</p>
+                <p><b>Tools:</b> Autodesk Maya, Blender</p>
+            </div>
+            <div class="domain-icon">🧊</div>
+        </div>
+
+        <div class="domain">
+            <div class="domain-text">
+                <h3>3D Animation</h3>
+                <p>
+                    Producing animations by applying movement principles, rigging, and scene storytelling techniques.
+                    Bringing static models to life through motion design.
+                </p>
+                <p><b>Skills:</b> Animation, rigging, motion timing</p>
+                <p><b>Tools:</b> Autodesk Maya</p>
+            </div>
+            <div class="domain-icon">🎬</div>
+        </div>
+
+        <div class="domain reverse">
+            <div class="domain-text">
+                <h3>Game Development</h3>
+                <p>
+                    Developing interactive AR and game-based experiences combining storytelling, gameplay mechanics, and user interaction.
+                </p>
+                <p><b>Skills:</b> Game logic, interaction design</p>
+                <p><b>Tools:</b> Unity, AR SDK</p>
+            </div>
+            <div class="domain-icon">🎮</div>
+        </div>
+
+        <div class="domain">
+            <div class="domain-text">
+                <h3>Art & Design</h3>
+                <p>
+                    Exploring visual composition, digital illustration, and creative design principles to support multimedia projects.
+                </p>
+                <p><b>Skills:</b> Visual storytelling, composition</p>
+                <p><b>Tools:</b> Photoshop, Canva</p>
+            </div>
+            <div class="domain-icon">🖌️</div>
+        </div>
+
+        <div class="domain reverse">
+            <div class="domain-text">
+                <h3>Videography & Photography</h3>
+                <p>
+                    Capturing visual stories through photography and video production, focusing on composition, lighting, and storytelling techniques.
+                    Experienced in producing creative content for events, academic projects, and digital media presentations.
+                </p>
+                <p><b>Skills:</b> Camera handling, framing, editing, visual storytelling, post-production</p>
+                <p><b>Tools:</b> Adobe Premiere Pro, CapCut, Lightroom</p>
+            </div>
+            <div class="domain-icon">🎥</div>
+        </div>
+
+        <!-- ================= SUMMARY ================= -->
+        <div class="section-title">📊 Overall Skill Summary</div>
+
+        <div class="summary-grid">
+
+            <div class="summary-box">
+                <h3>Frontend Development</h3>
+                <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+            </div>
+
+            <div class="summary-box">
+                <h3>Backend Systems</h3>
+                <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+            </div>
+
+            <div class="summary-box">
+                <h3>Creative Media</h3>
+                <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+            </div>
+
+            <div class="summary-box">
+                <h3>UI/UX Design</h3>
+                <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= SCRIPT ================= -->
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle("dark");
+
+            const btn = document.getElementById("toggleBtn");
+            btn.innerHTML = document.body.classList.contains("dark") ? "☀️" : "🌙";
+        }
+    </script>
+
+    <script>
+/* ================= APPLY SAVED THEME ON LOAD ================= */
+window.onload = function () {
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark");
+        updateToggleIcon("dark");
+    } else {
+        document.body.classList.remove("dark");
+        updateToggleIcon("light");
+    }
+};
+
+/* ================= TOGGLE THEME ================= */
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+        localStorage.setItem("theme", "dark");
+        updateToggleIcon("dark");
+    } else {
+        localStorage.setItem("theme", "light");
+        updateToggleIcon("light");
+    }
+}
+
+/* ================= ICON CHANGE ================= */
+function updateToggleIcon(mode) {
+    const btn = document.querySelector(".toggle-btn");
+
+    if (!btn) return;
+
+    btn.innerHTML = (mode === "dark") ? "☀️" : "🌙";
+}
+</script>
+
+</body>
+</html>
+
+<!-- ================= FOOTER ================= -->
+<footer style="
+    text-align: center;
+    margin-top: 60px;
+    padding: 25px;
+    font-size: 14px;
+    color: var(--text);
+    opacity: 0.8;
+    border-top: 1px solid rgba(0,0,0,0.1);
+">
+    © 2026 Nurul Atieqah Amiera Ibrahim. All rights reserved.
+</footer>

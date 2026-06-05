@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ================= CONTACT CARD ================= */
+        .contact-box {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 10px 25px var(--shadow);
+            max-width: 700px;
+            margin: 20px auto;
+            animation: fadeUp 0.7s ease;
+        }
+
+        /* ================= INPUT FIX ================= */
+        input, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px 14px;
+            margin-top: 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.2);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+            input:focus, textarea:focus {
+                border-color: var(--primary);
+                box-shadow: 0 0 0 3px rgba(125,0,37,0.15);
+            }
+
+        textarea {
+            height: 140px;
+            resize: none;
+        }
+
+        /* ================= BUTTON ================= */
+        .btn {
+            margin-top: 15px;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            background: var(--primary);
+            color: white;
+            transition: 0.3s;
+            width: 100%;
+            font-weight: 500;
+        }
+
+            .btn:hover {
+                transform: scale(1.03);
+                background: var(--accent);
+            }
+
+        /* ================= SOCIAL ================= */
+        .social-btns {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        /* ================= NAV ================= */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+            nav ul {
+                display: flex;
+                gap: 15px;
+                list-style: none;
+            }
+
+            nav a {
+                text-decoration: none;
+                color: var(--text);
+                padding: 6px 10px;
+                border-radius: 10px;
+                transition: 0.3s;
+            }
+
+                nav a:hover {
+                    background: var(--nav-hover);
+                }
+
+        /* ================= TOGGLE ================= */
+        .toggle-btn {
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 20px;
+            background: var(--cream);
+            font-size: 16px;
+        }
+
+        /* ================= INVITATION CARD ================= */
+        .invite-card {
+            max-width: 700px;
+            margin: 25px auto;
+            padding: 20px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--pink), var(--cream));
+            box-shadow: 0 10px 25px var(--shadow);
+            animation: fadeUp 0.8s ease;
+        }
+
+            .invite-card h3 {
+                margin-bottom: 8px;
+            }
+
+            .invite-card p {
+                margin: 0;
+                line-height: 1.6;
+                font-size: 14px;
+            }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- NAV -->
+        <nav>
+            <h2>Contact Me</h2>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="cocurricular.html">Co-curricular</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="toggle-btn" id="toggleBtn" onclick="toggleTheme()">🌙</div>
+        </nav>
+
+        <h1>📩 Get In Touch</h1>
+
+        <!-- INVITATION CARD -->
+        <div class="invite-card">
+            <h3>✨ Open for collaboration</h3>
+            <p>
+                If you're working on something creative or tech-related, feel free to reach out.
+                I’m always open to collaborate, learn new things, or just build something meaningful together.
+                Let’s create something cool 🚀
+            </p>
+        </div>
+
+        <!-- CONTACT BOX -->
+        <div class="contact-box">
+
+            <h3>Send Message</h3>
+
+            <input type="text" id="name" placeholder="Your Name">
+            <input type="email" id="email" placeholder="Your Email">
+            <textarea id="message" placeholder="Your Message"></textarea>
+
+            <button class="btn" onclick="sendEmail()">Send via Gmail</button>
+            <button class="btn" onclick="sendWhatsApp()">Send via WhatsApp</button>
+
+            <div class="social-btns">
+                <p><b>Phone:</b> 01136120942</p>
+                <p><b>Email:</b> atieqahamiera27@gmail.com</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= SCRIPT ================= -->
+
+    <script>
+        /* ================= THEME LOAD ================= */
+        window.onload = function () {
+            const savedTheme = localStorage.getItem("theme");
+
+            if (savedTheme === "dark") {
+                document.body.classList.add("dark");
+                updateToggleIcon("dark");
+            } else {
+                document.body.classList.remove("dark");
+                updateToggleIcon("light");
+            }
+        };
+
+        /* ================= TOGGLE THEME ================= */
+        function toggleTheme() {
+            document.body.classList.toggle("dark");
+
+            if (document.body.classList.contains("dark")) {
+                localStorage.setItem("theme", "dark");
+                updateToggleIcon("dark");
+            } else {
+                localStorage.setItem("theme", "light");
+                updateToggleIcon("light");
+            }
+        }
+
+        function updateToggleIcon(mode) {
+            const btn = document.getElementById("toggleBtn");
+            if (!btn) return;
+
+            btn.innerHTML = (mode === "dark") ? "☀️" : "🌙";
+        }
+
+        /* ================= GMAIL ================= */
+        function sendEmail() {
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let message = document.getElementById("message").value;
+
+            let subject = "Portfolio Message from " + name;
+
+            let body =
+                `Name: ${name}
+Email: ${email}
+
+Message:
+${message}`;
+
+            window.location.href =
+                `mailto:atieqahamiera27@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        /* ================= WHATSAPP ================= */
+        function sendWhatsApp() {
+            let name = document.getElementById("name").value;
+            let message = document.getElementById("message").value;
+
+            let text =
+                `Hello, my name is ${name}.
+${message}`;
+
+            let phone = "601136120942";
+
+            let url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+
+            window.open(url, "_blank");
+        }
+    </script>
+
+</body>
+</html>
+
+<!-- FOOTER -->
+<footer style="
+    text-align: center;
+    margin-top: 60px;
+    padding: 25px;
+    font-size: 14px;
+    color: var(--text);
+    opacity: 0.8;
+    border-top: 1px solid rgba(0,0,0,0.1);
+">
+    © 2026 Nurul Atieqah Amiera Ibrahim. All rights reserved.
+</footer>

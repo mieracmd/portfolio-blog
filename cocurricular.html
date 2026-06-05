@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Co-curricular</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ================= SLIDER ================= */
+        .slider {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            margin-top: 30px;
+            border-radius: 20px;
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            position: relative;
+        }
+
+            .slide img {
+                width: 100%;
+                height: 500px;
+                object-fit: cover;
+                border-radius: 20px;
+            }
+
+        .caption {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 20px;
+        }
+
+            .caption h3 {
+                margin: 0;
+            }
+
+        .badges span {
+            display: inline-block;
+            margin-top: 10px;
+            margin-right: 8px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #ffc2e8;
+            color: black;
+            font-size: 12px;
+        }
+
+        /* ================= NAV BUTTONS ================= */
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.7);
+            border: none;
+            font-size: 24px;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+
+            .prev:hover, .next:hover {
+                background: white;
+            }
+
+        /* ================= GENERAL ================= */
+        .highlight {
+            border-left: 5px solid #7d0025;
+            padding-left: 10px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            nav ul {
+                display: flex;
+                gap: 15px;
+                list-style: none;
+            }
+
+            nav a {
+                text-decoration: none;
+                color: var(--text);
+                padding: 6px 10px;
+                border-radius: 10px;
+            }
+
+                nav a:hover {
+                    background: #ffc2e8;
+                }
+
+        .toggle-btn {
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 20px;
+            background: #fff3c2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- ================= NAV ================= -->
+        <nav>
+            <h2>Co-curricular Journey</h2>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="cocurricular.html">Co-curricular</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="toggle-btn" onclick="toggleTheme()">🌙</div>
+        </nav>
+
+        <!-- ================= TITLE ================= -->
+        <h1>🌟 Leadership & Co-curricular Journey</h1>
+
+        <p>
+            My involvement in leadership, programs, and student organizations has shaped my ability to manage people, handle pressure, and grow as a responsible and adaptable individual.
+        </p>
+
+        <!-- ================= SLIDER ================= -->
+        <div class="slider">
+
+            <div class="slides" id="slides">
+
+                <!-- SLIDE 1 -->
+                <div class="slide">
+                    
+                    <img src="images/c1.jpg">
+
+                    <div class="caption">
+                        <h3>Early Leadership & Fund Management</h3>
+                        <p>
+                            During my diploma, I led my class team in organizing fundraising efforts for a CSR program.
+                            I successfully managed to secure approximately 70% of the required funds, demonstrating strong leadership, teamwork, and financial coordination skills.
+                        </p>
+
+                        <div class="badges">
+                            <span>Leadership</span>
+                            <span>Fund Management</span>
+                            <span>Teamwork</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2 -->
+                <div class="slide">
+                    <img src="images/c2.jpg">
+
+                    <div class="caption">
+                        <h3>University Involvement & Leadership (PMFIK)</h3>
+
+                        <p class="highlight">
+                            Active member of Persatuan Mahasiswa Fakulti Informatik dan Komputeran (PMFIK) and Kelab KELANASISWA UniSZA.
+                        </p>
+
+                        <p>
+                            Session 2023/2024: Setiausaha Agung II & Exco Kebajikan & Kerohanian
+                            <br><br>
+                            Session 2024/2025: Setiausaha Agung I & Exco Keusahawanan & Ekonomi
+                        </p>
+
+                        <div class="badges">
+                            <span>Secretary</span>
+                            <span>Leadership</span>
+                            <span>Event Management</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 3 -->
+                <div class="slide">
+                    <img src="images/c3.jpg">
+
+                    <div class="caption">
+                        <h3>Programs & International Exposure</h3>
+
+                        <p>
+                            - Sabah International Outreach Program (Participant & Committee)<br>
+                            - Hackathon The Great (Committee)<br>
+                            - International Jamboree (Participant)
+                        </p>
+
+                        <p>
+                            Active committee (AJK) in multiple PMFIK & FIK programs across sessions.
+                        </p>
+
+                        <div class="badges">
+                            <span>International Program</span>
+                            <span>Committee</span>
+                            <span>Networking</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- NAV BUTTONS -->
+            <button class="prev" onclick="moveSlide(-1)">❮</button>
+            <button class="next" onclick="moveSlide(1)">❯</button>
+
+        </div>
+
+    </div>
+
+    <!-- ================= SCRIPT ================= -->
+    <script>
+        let index = 0;
+
+        function moveSlide(step) {
+            const slides = document.getElementById("slides");
+            const total = slides.children.length;
+
+            index += step;
+
+            if (index < 0) index = total - 1;
+            if (index >= total) index = 0;
+
+            slides.style.transform = `translateX(${-index * 100}%)`;
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("dark");
+        }
+    </script>
+
+    <script>
+        /* ================= APPLY SAVED THEME ON LOAD ================= */
+        window.onload = function () {
+            const savedTheme = localStorage.getItem("theme");
+
+            if (savedTheme === "dark") {
+                document.body.classList.add("dark");
+                updateToggleIcon("dark");
+            } else {
+                document.body.classList.remove("dark");
+                updateToggleIcon("light");
+            }
+        };
+
+        /* ================= TOGGLE THEME ================= */
+        function toggleTheme() {
+            document.body.classList.toggle("dark");
+
+            if (document.body.classList.contains("dark")) {
+                localStorage.setItem("theme", "dark");
+                updateToggleIcon("dark");
+            } else {
+                localStorage.setItem("theme", "light");
+                updateToggleIcon("light");
+            }
+        }
+
+        /* ================= ICON CHANGE ================= */
+        function updateToggleIcon(mode) {
+            const btn = document.querySelector(".toggle-btn");
+
+            if (!btn) return;
+
+            btn.innerHTML = (mode === "dark") ? "☀️" : "🌙";
+        }
+    </script>
+
+</body>
+</html>
+
+<!-- ================= FOOTER ================= -->
+<footer style="
+    text-align: center;
+    margin-top: 60px;
+    padding: 25px;
+    font-size: 14px;
+    color: var(--text);
+    opacity: 0.8;
+    border-top: 1px solid rgba(0,0,0,0.1);
+">
+    © 2026 Nurul Atieqah Amiera Ibrahim. All rights reserved.
+</footer>

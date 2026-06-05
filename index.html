@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Portfolio</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <nav>
+            <h2>Amiera Portfolio</h2>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="cocurricular.html">Co-curricular</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="toggle-btn" id="toggleBtn" onclick="toggleTheme()">🌙</div>
+        </nav>
+
+        <!-- ================= HERO ================= -->
+        <section class="hero">
+            <div>
+                <h1>Hello, I'm Amiera 👩‍💻</h1>
+
+                <p>
+                    A creative technologist passionate about design, systems, and interactive digital experiences.
+                    I love turning ideas into visual and functional products.
+                </p>
+
+                <!-- ================= GET TO KNOW ME ================= -->
+                <div class="card" style="margin-top:15px; display:flex; gap:20px; align-items:center;">
+
+                    <!-- PHOTO MOVED HERE -->
+                    <img src="images/me.jpg" alt="My Photo"
+                         style="width:150px; border-radius:15px; object-fit:cover;">
+
+                    <div>
+                        <h3>✨ Get to know me</h3>
+
+                        <p><b>Full Name:</b> Nurul Atieqah Amiera Ibrahim</p>
+                        <p><b>Age:</b> 23 years old</p>
+                        <p><b>From:</b> Terengganu, Malaysia</p>
+                        <p><b>Phone:</b> 011-3612 0942</p>
+                        <p><b>Status:</b> Third-year Information Technology student</p>
+
+                        <p style="margin-top:10px;">
+                            I love matcha 🍵 and currently focusing on my project
+                            <b>LegendAR: Kisah Badang</b>.
+                            I’m actively searching for internship opportunities and open for collaboration.
+                            I enjoy side quests — anything creative or challenging.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= EDUCATION + STRENGTH (MERGED) ================= -->
+        <section class="card">
+
+            <h2>🎓 Education & ✨ Strengths</h2>
+
+            <p><b>2021–2023:</b> Diploma Business IT, Kolej Profesional MARA Seri Iskandar, Perak</p>
+            <p><b>2023–Present:</b> Bachelor of Information Technology (Informatics Media) with Honours, UniSZA Kampus Tembila</p>
+
+            <br>
+
+            <h3>✨ Strengths</h3>
+            <ul>
+                <li>Creative problem solving</li>
+                <li>Leadership & event management</li>
+                <li>UI/UX thinking</li>
+                <li>Team collaboration under pressure</li>
+            </ul>
+
+        </section>
+
+    </div>
+
+    <!-- ================= THEME SCRIPT ================= -->
+    <script>
+        window.onload = function () {
+            const savedTheme = localStorage.getItem("theme");
+
+            if (savedTheme === "dark") {
+                document.body.classList.add("dark");
+                updateToggleIcon("dark");
+            } else {
+                document.body.classList.remove("dark");
+                updateToggleIcon("light");
+            }
+        };
+
+        function toggleTheme() {
+            document.body.classList.toggle("dark");
+
+            if (document.body.classList.contains("dark")) {
+                localStorage.setItem("theme", "dark");
+                updateToggleIcon("dark");
+            } else {
+                localStorage.setItem("theme", "light");
+                updateToggleIcon("light");
+            }
+        }
+
+        function updateToggleIcon(mode) {
+            const btn = document.querySelector(".toggle-btn");
+            if (!btn) return;
+            btn.innerHTML = (mode === "dark") ? "☀️" : "🌙";
+        }
+    </script>
+
+</body>
+</html>
+
+<!-- ================= FOOTER ================= -->
+<footer style="text-align:center;padding:25px;">
+    © 2026 Nurul Atieqah Amiera Ibrahim. All rights reserved.
+</footer>

@@ -1,0 +1,180 @@
+/* ================= ROOT THEME ================= */
+:root {
+    /* LIGHT MODE */
+    --bg: linear-gradient(135deg, #ffd1dc, #fff9c4, #c8e6c9);
+    --text: #1a1a1a;
+    --primary: #c2185b;
+    --pink: #ffd1dc;
+    --cream: #fff9c4;
+    --green: #c8e6c9;
+    --card: rgba(255,255,255,0.75);
+    --shadow: rgba(0,0,0,0.12);
+    --nav-hover: #fff9c4;
+}
+
+/* ================= DARK MODE ================= */
+body.dark {
+    --bg: linear-gradient(135deg, #3b0a12, #1b3b2f, #c3b38f);
+    --text: #ffffff;
+    --primary: #c3b38f;
+    --pink: #6b0f1a;
+    --cream: #c3b38f;
+    --green: #1b3b2f;
+    --card: rgba(20,20,20,0.65);
+    --shadow: rgba(255,255,255,0.08);
+    --nav-hover: #1b3b2f;
+}
+
+/* ================= GLOBAL ================= */
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: all 0.5s ease;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    animation: fadeUp 0.8s ease;
+}
+
+/* ================= NAV ================= */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+    nav ul {
+        display: flex;
+        gap: 20px;
+        list-style: none;
+    }
+
+        nav ul li {
+            padding: 8px 12px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+            nav ul li:hover {
+                background: var(--nav-hover);
+            }
+
+    /* ================= LINKS ================= */
+    nav a {
+        color: var(--text);
+        text-decoration: none;
+    }
+
+/* ================= TOGGLE ================= */
+.toggle-btn {
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 20px;
+    background: var(--cream);
+    transition: 0.3s;
+}
+
+/* ================= HERO ================= */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px 0;
+}
+
+    .hero img {
+        width: 250px;
+        border-radius: 20px;
+        box-shadow: 0 10px 20px var(--shadow);
+        transition: 0.4s;
+    }
+
+        .hero img:hover {
+            transform: scale(1.05);
+        }
+
+/* ================= CARD ================= */
+.card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px var(--shadow);
+    transition: 0.3s;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+/* ================= ANIMATION ================= */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= INPUT ================= */
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+textarea {
+    height: 120px;
+}
+
+@media (max-width: 768px) {
+    .hero, .fyp, .domain {
+        flex-direction: column;
+    }
+
+        .fyp img, .domain img {
+            width: 100%;
+            height: auto;
+        }
+
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* ================= ICON BOX ================= */
+.domain-icon {
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 45px;
+    border-radius: 20px;
+    background: var(--card);
+    box-shadow: 0 8px 20px var(--shadow);
+    flex-shrink: 0;
+}
+
+/* mobile fix */
+@media (max-width: 768px) {
+    .domain-icon {
+        width: 100%;
+        height: 90px;
+        font-size: 40px;
+    }
+}
